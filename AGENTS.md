@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Run domain regression tests with `bun run test` (Vitest, at most two workers); keep tests beside the feature domain to verify financial rules without accessing live accounts.

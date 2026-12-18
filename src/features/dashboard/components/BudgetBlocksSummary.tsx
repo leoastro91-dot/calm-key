@@ -10,8 +10,8 @@ import type { BlockAggregate } from "../hooks/useDashboardData";
 
 interface Props {
   blocks: Record<Block5030, BlockAggregate>;
+  periodIncome: number;
   profile: {
-    monthly_income: number;
     needs_pct: number;
     wants_pct: number;
     construction_pct: number;
@@ -25,12 +25,12 @@ const ACCENT: Record<Block5030, string> = {
   construction: "border-l-4 border-l-primary",
 };
 
-export function BudgetBlocksSummary({ blocks, profile, currency }: Props) {
+export function BudgetBlocksSummary({ blocks, profile, periodIncome, currency }: Props) {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
       {BLOCK_ORDER.map((b) => {
         const agg = blocks[b];
-        const target = blockTarget(b, profile);
+        const target = blockTarget(b, profile, periodIncome);
         const denom = Math.max(target, agg.projected);
         const projRatio = denom > 0 ? Math.min(agg.projected / denom, 1) : 0;
         const actRatio = denom > 0 ? Math.min(agg.actual / denom, 1) : 0;

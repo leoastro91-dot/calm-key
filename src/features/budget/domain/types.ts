@@ -67,16 +67,17 @@ export function blockPct(
 }
 
 /**
- * Objetivo monetario de un bloque = monthly_income * pct / 100.
+ * Objetivo monetario de un bloque = ingreso real del período * pct / 100.
+ * El perfil aporta solo los porcentajes, nunca el ingreso de otro ciclo.
  */
 export function blockTarget(
   block: Block5030,
   profile: {
-    monthly_income: number;
     needs_pct: number;
     wants_pct: number;
     construction_pct: number;
   },
+  periodIncome: number,
 ): number {
-  return Number(profile.monthly_income) * (blockPct(block, profile) / 100);
+  return Number(periodIncome) * (Number(blockPct(block, profile)) / 100);
 }

@@ -11,8 +11,8 @@ interface Props {
   block: Block5030;
   projected: number;
   actual: number;
+  periodIncome: number;
   profile: {
-    monthly_income: number;
     needs_pct: number;
     wants_pct: number;
     construction_pct: number;
@@ -30,10 +30,11 @@ export function BudgetBlockSummary({
   block,
   projected,
   actual,
+  periodIncome,
   profile,
   currency,
 }: Props) {
-  const target = blockTarget(block, profile);
+  const target = blockTarget(block, profile, periodIncome);
   const pct = blockPct(block, profile);
   const ratio = target > 0 ? Math.min(projected / target, 1) : 0;
   const over = target > 0 && projected > target;

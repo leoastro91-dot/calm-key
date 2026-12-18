@@ -150,6 +150,8 @@ export function useRegisterIncome() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["income"] });
       qc.invalidateQueries({ queryKey: ["accounts"] });
+      qc.invalidateQueries({ queryKey: ["budget"] });
+      qc.invalidateQueries({ queryKey: ["dashboard"] });
     },
   });
 }

@@ -5,6 +5,7 @@ import { Button } from "@/features/shared/components/Button";
 import { Card } from "@/features/shared/components/Card";
 import { Spinner } from "@/features/shared/components/Spinner";
 import { accountRepository } from "@/features/accounts/services/accountRepository";
+import { formatMoney } from "@/features/accounts/domain/types";
 import { useAuth } from "@/features/identity/hooks/useAuth";
 import { useWorkspace } from "@/features/identity/hooks/useWorkspace";
 import { useQuery } from "@tanstack/react-query";
@@ -160,6 +161,10 @@ export function BudgetScreen() {
 
   return (
     <div className="flex flex-col gap-5">
+      <p className="text-sm text-muted-foreground">
+        Base de distribución: {formatMoney(Number(period.total_income_received), currency)}
+        {" "}de ingresos recibidos en este período.
+      </p>
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {BLOCK_ORDER.map((block) => (
           <BudgetBlockSummary
@@ -167,6 +172,7 @@ export function BudgetScreen() {
             block={block}
             projected={byBlock[block].projected}
             actual={byBlock[block].actual}
+            periodIncome={Number(period.total_income_received)}
             profile={profileQ.data!}
             currency={currency}
           />

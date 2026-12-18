@@ -121,6 +121,7 @@ export function DashboardScreen() {
             <BudgetBlocksSummary
               blocks={d.blocks}
               profile={d.profile}
+              periodIncome={Number(d.period.total_income_received)}
               currency={d.currency}
             />
             {d.fundUsageTotal > 0 && (

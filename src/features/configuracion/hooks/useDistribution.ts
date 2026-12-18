@@ -38,6 +38,7 @@ export function useUpdateDistribution() {
       // (LOVABLE-006 calcula el objetivo por bloque desde este perfil).
       qc.invalidateQueries({ queryKey: ["configuracion"] });
       qc.invalidateQueries({ queryKey: ["budget"] });
+      qc.invalidateQueries({ queryKey: ["dashboard"] });
     },
   });
 }
